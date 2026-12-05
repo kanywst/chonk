@@ -17,17 +17,39 @@ type Volume struct {
 	Total, Used, Free int64
 }
 
-// VolumeOf reads the volume's numbers with statfs. Used counts what the
-// volume's own blocks hold, so on APFS other volumes in the same container
-// (the sealed system, Preboot, VM swap) are not in it.
-func VolumeOf(path string) (Volume, error) {
+// VolumeOf reads the space on the volume holding path. Total and Free come
+// from statfs; on APFS they are the container's, which every volume in it
+// shares. Used is what the volumes holding path and also hold themselves,
+// each volume counted once. A path in also that statfs cannot read is left
+// out.
+//
+// Used is not statfs's total minus free: on APFS that is the whole
+// container, so it takes in the sealed system, Preboot, Recovery and the VM
+// volume's swap, tens of gigabytes no walk of the data volume can explain.
+func VolumeOf(path string, also ...string) (Volume, error) {
 	var st syscall.Statfs_t
 	if err := syscall.Statfs(path, &st); err != nil {
 		return Volume{}, err
 	}
-	bs := int64(st.Bsize)                                                                           //nolint:unconvert // already int64 on linux
-	total := int64(st.Blocks) * bs                                                                  //nolint:gosec // block counts fit
-	return Volume{Total: total, Used: total - int64(st.Bfree)*bs, Free: int64(st.Bavail) * bs}, nil //nolint:gosec // same
+	bs := int64(st.Bsize)                                                  //nolint:unconvert // already int64 on linux
+	v := Volume{Total: int64(st.Blocks) * bs, Free: int64(st.Bavail) * bs} //nolint:gosec // block counts fit
+	seen := map[syscall.Fsid]bool{st.Fsid: true}
+	v.Used = spaceUsed(path, &st)
+	for _, p := range also {
+		var o syscall.Statfs_t
+		if syscall.Statfs(p, &o) != nil || seen[o.Fsid] {
+			continue
+		}
+		seen[o.Fsid] = true
+		v.Used += spaceUsed(p, &o)
+	}
+	return v, nil
+}
+
+// statfsUsed is what statfs says the file system holds. That is the
+// volume's own share everywhere but APFS.
+func statfsUsed(st *syscall.Statfs_t) int64 {
+	return (int64(st.Blocks) - int64(st.Bfree)) * int64(st.Bsize) //nolint:gosec,unconvert // block counts fit; already int64 on linux
 }
 
 // Runner runs a command and returns its output.

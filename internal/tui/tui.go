@@ -73,9 +73,10 @@ func (s *System) Measure(path string) *walk.Node {
 	return nodes[0]
 }
 
-// Volume is the home volume's space.
+// Volume is the home volume's space; Used counts every volume a scan root
+// is on.
 func (s *System) Volume() system.Volume {
-	v, _ := system.VolumeOf(s.Home)
+	v, _ := system.VolumeOf(s.Home, scan.Roots(s.Home)...)
 	return v
 }
 

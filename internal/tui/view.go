@@ -54,7 +54,7 @@ func (m model) header() string {
 	parts = append(parts, st.bold.Render(format.Bytes(m.rep.Total))+st.dim.Render(" scanned"))
 	if m.vol.Total > 0 {
 		parts = append(parts, st.bold.Render(format.Bytes(m.vol.Free))+st.dim.Render(" free of "+format.Bytes(m.vol.Total)))
-		// What the volume holds that no walked directory explains: swap,
+		// What the scanned volumes hold that no walked directory explains:
 		// logs, other users, /Library, /private/var.
 		if out := m.vol.Used - m.rep.Total; out > 1<<30 {
 			parts = append(parts, st.text.Render(format.Bytes(out))+st.dim.Render(" outside the scan"))
