@@ -98,7 +98,7 @@ Owners also run things. `ps` gives every process's executable and memory, and on
 Two things no directory shows:
 
 - **APFS local snapshots** (Time Machine) keep every block deleted after they were taken. They are listed as one item of unknown size; thinning them is an action, and the ledger then records what came back.
-- **The rest of the volume**: statfs's used bytes minus what the walk counted is swap, logs, other users and `/Library`, shown in the header so the scan's total is not mistaken for the disk's.
+- **The rest of the volume**: the space the scanned volumes use minus what the walk counted is logs, other users and `/Library`, shown in the header so the scan's total is not mistaken for the disk's. On APFS statfs's used bytes are the whole container's (the sealed system, Preboot, Recovery, the VM volume's swap), so each volume a root is on is asked for its own with `getattrlist(ATTR_VOL_SPACEUSED)`, once per volume.
 
 ### Speed
 

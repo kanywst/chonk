@@ -274,7 +274,7 @@ func (a *app) ls(ctx context.Context, out, errOut io.Writer) error {
 	}
 	ps, _ := procs.List(ctx, procs.Exec)
 	running := procs.Match(rep.Items, ps, a.home)
-	vol, _ := system.VolumeOf(a.home)
+	vol, _ := system.VolumeOf(a.home, scan.Roots(a.home)...)
 	outside := max(0, vol.Used-rep.Total)
 	if a.f.json {
 		items := make([]jsonItem, 0, len(rep.Items))
@@ -295,7 +295,7 @@ func (a *app) ls(ctx context.Context, out, errOut io.Writer) error {
 	}
 	fmt.Fprintf(out, "%s scanned, %s free of %s", format.Bytes(rep.Total), format.Bytes(vol.Free), format.Bytes(vol.Total))
 	if outside > 1<<30 {
-		fmt.Fprintf(out, ", %s on the volume outside the scan (swap, logs, other users, /Library)", format.Bytes(outside))
+		fmt.Fprintf(out, ", %s outside the scan (logs, other users, /Library)", format.Bytes(outside))
 	}
 	fmt.Fprintln(out)
 	if hasBase {
