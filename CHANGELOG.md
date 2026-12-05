@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/kanywst/chonk/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Bug fixes
+
+* measure outside-the-scan against each scanned volume's own usage ([#17](https://github.com/kanywst/chonk/issues/17)) ([67dea6f](https://github.com/kanywst/chonk/commit/67dea6ff2315044f346d158ff14fd49550ecad98))
+
 ## [0.4.0](https://github.com/kanywst/chonk/compare/v0.3.0...v0.4.0) (2026-11-20)
 
 
