@@ -93,6 +93,7 @@ func TestClassify(t *testing.T) {
 		"mystery/deep/other":                                   gib / 10,
 		"tiny":                                                 1 << 20,
 		".local/share/containers/podman/machine/applehv":       16 * gib,
+		"Library/Caches/ms-playwright/chromium-123/chrome":     gib,
 		".nuget/packages/newtonsoft.json":                      gib / 4,
 		".net/Updates/mzwWoGBh6lOK":                            gib / 4,
 	}, map[string]walk.Marker{
@@ -122,6 +123,9 @@ func TestClassify(t *testing.T) {
 	}
 	if it := find(t, rep, "/home/u/.local/share/containers/podman/machine"); it.Owner.Kind != KindVM {
 		t.Errorf("podman = %+v", it.Owner)
+	}
+	if it := find(t, rep, "/home/u/Library/Caches/ms-playwright"); it.Owner.ID != "playwright" || it.Owner.Safety != Careful || it.Owner.Actions[0].Safety != Careful {
+		t.Errorf("playwright = %+v", it.Owner)
 	}
 	if it := find(t, rep, "/home/u/.nuget/packages"); it.Owner.ID != "nuget" || it.Owner.Safety != Careful {
 		t.Errorf("nuget = %+v", it.Owner)
