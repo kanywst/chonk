@@ -263,6 +263,12 @@ func rules() []rule {
 		at("~/Library/Caches/Yarn", cache("yarn", "Yarn cache", "Packages are downloaded again on the next install.", run("Clean", Safe, "yarn", "cache", "clean"))),
 		at("~/.bun/install/cache", cache("bun", "Bun cache", "Packages are downloaded again on the next install.", run("Clean", Safe, "bun", "pm", "cache", "rm"))),
 		at("~/.cache/uv", cache("uv", "uv cache", "Packages are downloaded again on the next install.", run("Clean", Safe, "uv", "cache", "clean"))),
+		at("~/Library/Caches/ms-playwright", Owner{
+			ID: "playwright", Name: "Playwright browsers", Kind: KindCache, Safety: Careful,
+			Why:     "Playwright stores browser builds here for projects that share this account.",
+			Regen:   "Run npx playwright install in each project before running its browser tests again.",
+			Actions: []Action{trash(Careful)},
+		}),
 		at("~/Library/Caches/pip", cache("pip", "pip cache", "Packages are downloaded again on the next install.", run("Clean", Safe, "pip3", "cache", "purge"))),
 		at("~/.gradle/caches", cache("gradle", "Gradle cache", "Dependencies are downloaded and builds rerun.")),
 		at("~/.m2/repository", cache("maven", "Maven repository", "Dependencies are downloaded again on the next build.")),
