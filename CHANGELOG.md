@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/kanywst/chonk/compare/v0.4.1...v0.5.0) (2026-12-22)
+
+
+### Features
+
+* **owner:** identify Playwright browser cache ([#26](https://github.com/kanywst/chonk/issues/26)) ([e449413](https://github.com/kanywst/chonk/commit/e4494132406cbbd4cdc06d4dd811e23ad8fffc4e))
+
 ## [0.4.1](https://github.com/kanywst/chonk/compare/v0.4.0...v0.4.1) (2026-12-05)
 
 
