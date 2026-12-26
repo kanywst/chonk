@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.1](https://github.com/kanywst/chonk/compare/v0.5.0...v0.5.1) (2026-12-27)
+
+Last release. The repository is archived and the Go module is marked deprecated.
+
 ## [0.5.0](https://github.com/kanywst/chonk/compare/v0.4.1...v0.5.0) (2026-12-22)
 
 

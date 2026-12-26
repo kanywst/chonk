@@ -1,3 +1,4 @@
+// Deprecated: chonk is archived and no longer maintained.
 module github.com/kanywst/chonk
 
 go 1.27.0

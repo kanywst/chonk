@@ -2,6 +2,9 @@
 
 # chonk
 
+> [!NOTE]
+> chonk is archived and no longer maintained (2026-12-27). v0.5.1 is the last release. It cleans up by running each tool's own command, so read the command it shows before you run it: a later version of that tool may behave differently. [Mole](https://github.com/tw93/Mole) is an actively maintained disk cleaner for macOS.
+
 [![CI](https://github.com/kanywst/chonk/actions/workflows/ci.yml/badge.svg)](https://github.com/kanywst/chonk/actions/workflows/ci.yml)
 
 See what is eating your disk, why it exists, and the right way to get it back.
